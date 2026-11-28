@@ -41,7 +41,8 @@ dotnet build --configuration Release --no-restore
 
 ### Prerequisites
 
-- `NUGET_API_KEY` Secret configured in GitHub repository
+- A [Trusted Publishing](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing) policy on nuget.org:
+  Repository Owner `pcloves`, Repository `GodotLogger`, Workflow File `build.yml`, Environment left empty
 - Branch protection enabled on `master` (Require PR + Status Checks + Include admins)
 
 ### Steps
@@ -70,7 +71,8 @@ dotnet build --configuration Release --no-restore
    ```
 
 5. **CI handles the rest**
-   - Build and push to NuGet.org
+   - `NuGet/login@v1` exchanges a GitHub OIDC token for a 1-hour API key (no stored secret to rotate)
+   - Build and push to NuGet.org with that temporary key
    - Create GitHub Release with release notes
 
 6. **Prepare next development cycle**
